@@ -40,9 +40,10 @@ h2{font:800 clamp(26px,5vw,36px)/1.15 "Montserrat Alternates",Nunito,sans-serif;
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:14px 0 10px}
 #yes{background:var(--orange);box-shadow:0 5px 0 #c55f06}
 #yes2{background:var(--red);color:#fff;box-shadow:0 5px 0 #850b2f}
-label{display:block;font-weight:800;margin:8px 0 6px}
-input{font:700 18px/1.2 Nunito,system-ui,sans-serif;width:100%;max-width:340px;min-height:52px;padding:12px 20px;border-radius:99px;border:2px solid #c4164a;background:#fff;color:var(--ink);text-align:center}
-input::placeholder{color:#8a5a69;font-weight:500}
+.lead{font-weight:800}
+#names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto 0;max-width:560px;min-height:44px}
+#names button{min-height:44px;padding:8px 16px;font-size:16px;font-weight:700;background:#fff;border:2px solid #e5a3b4}
+#names button[aria-pressed=true]{background:#a3123f;border-color:#a3123f;color:#fff}
 button:disabled{opacity:.6;cursor:default}
 #back{background:none;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 #guests{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:10px 0 0;padding:0}
@@ -145,15 +146,15 @@ h3{font:800 22px/1.2 "Montserrat Alternates",Nunito,sans-serif;margin:20px 0 0}
   <section>
     <div id="ask">
       <h2>Сен келесің бе?</h2>
-      <label for="name">Атыңды жаз</label>
-      <input id="name" maxlength="40" autocomplete="given-name" placeholder="Атың">
+      <p class="lead" id="lead">Атыңды таңда</p>
+      <div id="names" role="group" aria-labelledby="lead"></div>
       <div class="row"><button id="yes" type="button">Барамын</button><button id="yes2" type="button">По-любому барамын</button></div>
       <p id="note" role="status">«Бармаймын» деген кнопка жоқ, іздеме де!</p>
     </div>
     <div id="done" hidden>
       <h2 id="res" tabindex="-1">Ура, сені күтеміз!</h2>
       <p>Жауабың сақталды, енді ештеңе жіберудің керегі жоқ.</p>
-      <button id="back" type="button">Тағы біреуді жазу</button>
+      <button id="back" type="button">Тағы біреуді белгілеу</button>
     </div>
     <div id="who" hidden><h3 id="count"></h3><ul id="guests"></ul></div>
   </section>
@@ -247,31 +248,45 @@ document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidd
 // ответ: страница на GitHub, список хранит Google Apps Script
 const API='https://script.google.com/macros/s/AKfycbzlTkc2mervRS3yOMualm2QPxEP7ejjbn9-9bsHjZk1a_3XEySCJkDwJrk8s2PgPd5Jww/exec';
 const call=async body=>{
-  const res=await fetch(body?API:API+'?api=1',{method:body?'POST':'GET',body:body&&JSON.stringify(body),credentials:'omit'});
+  const res=await fetch(body?API:API+'?api=names',{method:body?'POST':'GET',body:body&&JSON.stringify(body),credentials:'omit'});
   const data=await res.json();
-  if(!Array.isArray(data))throw new Error('save failed');
+  if(data.error)throw new Error(data.error);
   return data;
 };
 const show=list=>{
   $('who').hidden=!list.length;$('count').textContent='Келетіндер: '+list.length;
   $('guests').replaceChildren(...list.map(g=>{const li=document.createElement('li');li.textContent=g.name;if(g.sure)li.className='sure';return li}));
 };
-call().then(show).catch(()=>{});
+let names=[],came=[],picked='';
+const hint='«Бармаймын» деген кнопка жоқ, іздеме де!';
+const draw2=()=>{
+  $('names').replaceChildren(...names.map(n=>{
+    const b=document.createElement('button'),done=came.includes(n);
+    b.type='button';b.textContent=done?n+' ✓':n;b.disabled=done;b.setAttribute('aria-pressed',n===picked);
+    b.onclick=()=>{picked=n;for(const x of $('names').children)x.setAttribute('aria-pressed',x===b);$('note').textContent=hint};
+    return b}));
+};
+const load=async()=>{
+  $('names').textContent='Аттар жүктеліп жатыр...';
+  try{const d=await call();names=d.names;came=d.list.map(g=>g.name);show(d.list);draw2()}
+  catch(e){const b=document.createElement('button');b.type='button';b.textContent='Аттар шықпады, қайта жүктеу';b.onclick=load;$('names').replaceChildren(b)}
+};
+load();
 const answer=async sure=>{
-  const name=$('name').value.trim();
-  if(!name){$('note').textContent='Алдымен атыңды жазшы, кім екеніңді білейік!';$('name').focus();return}
+  const name=picked;
+  if(!name){$('note').textContent='Алдымен атыңды таңда! Тізімде жоқ болсаң, Алуаға жаз.';return}
   $('yes').disabled=$('yes2').disabled=true;$('note').textContent='Сақталып жатыр...';
   try{
-    show(await call({name,sure}));
+    const list=await call({name,sure});came=list.map(g=>g.name);picked='';show(list);draw2();
     $('ask').hidden=true;$('done').hidden=false;$('res').focus({preventScroll:true});
     $('who').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});party();
-    $('name').value='';$('note').textContent='«Бармаймын» деген кнопка жоқ, іздеме де!';
+    $('note').textContent=hint;
   }catch(e){$('note').textContent='Сақталмай қалды. Интернетті тексеріп, қайта басып көрші.'}
   $('yes').disabled=$('yes2').disabled=false;
 };
 $('yes').onclick=()=>answer(false);
 $('yes2').onclick=()=>answer(true);
-$('back').onclick=()=>{$('done').hidden=true;$('ask').hidden=false;$('name').focus()};
+$('back').onclick=()=>{$('done').hidden=true;$('ask').hidden=false;$('names').querySelector('button:not(:disabled)')?.focus()};
 }
 </script>
 </body>
