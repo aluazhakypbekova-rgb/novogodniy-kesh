@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Группаның новогодний кеші</title>
+<meta name="description" content="24 декабря, бейсенбі, сағат 20:00, Oscar антикафесі. Сен келесің бе?">
+<meta property="og:title" content="Группаның новогодний кеші">
+<meta property="og:description" content="24 декабря, бейсенбі, сағат 20:00, Oscar антикафесі. Сен келесің бе?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--snow:#fff;--ink:#3b0a1c;--orange:#ff8a1f;--red:#c4164a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#fff 60%,#ffd9dc);min-height:100vh;color:var(--ink);font:500 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+header{position:relative;background:linear-gradient(#3d0524,#8f1040 45%,#e2577a 88%,#ffb3a6);color:#fff;text-align:center;overflow:hidden}
+#top{display:block;width:100%;height:58px}
+h1{font:800 clamp(32px,6.2vw,66px)/1.08 "Montserrat Alternates",Nunito,sans-serif;margin:8px auto 0;padding:0 14px;text-wrap:balance;text-shadow:0 3px 0 #5a0628}
+header p{margin:10px auto 12px;padding:0 20px;font-size:18px;font-weight:700;text-wrap:balance}
+button{font:800 17px/1.2 Nunito,system-ui,sans-serif;min-height:52px;padding:13px 24px;border-radius:99px;border:0;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header :focus-visible{outline-color:#fff}
+#tree{background:#fff;min-height:46px;padding:10px 20px}
+#tree svg{width:18px;height:18px}
+#scene{display:block;width:100%;height:max(clamp(290px,39vh,440px),20.8vw);margin:-14px 0 -3px}
+.bulb.off{opacity:.3}
+main{position:relative;margin-top:-2px!important;background:#fff0;max-width:760px;margin:auto;padding:0 20px 40px;text-align:center}
+.balls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:0 auto 14px;padding:0;list-style:none}
+.balls li{transform-origin:50% -20px;animation:sway 4s ease-in-out infinite alternate}
+.balls li:nth-child(2){animation-delay:-2s}.balls li:nth-child(3){animation-delay:-3.2s}
+.balls b{position:relative;display:grid;place-items:center;width:min(100%,136px);aspect-ratio:1;margin:26px auto 7px;border-radius:50%;color:#fff;font:800 clamp(26px,5vw,33px)/1 "Montserrat Alternates",Nunito,sans-serif;background:radial-gradient(circle at 32% 26%,#ffffffd9 0 5%,#fff0 17%),radial-gradient(circle at 36% 30%,var(--a),var(--b) 72%);box-shadow:0 12px 18px -8px #5a062866}
+.balls b::before{content:"";position:absolute;top:-9px;width:26px;height:13px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#ffe49a,#e08a1e)}
+.balls b::after{content:"";position:absolute;top:-30px;width:2px;height:22px;background:#e08a1e}
+.balls span{display:block;font-weight:700;font-size:15px;line-height:1.25}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+main p{margin:0 auto 8px;max-width:34em;text-wrap:balance}
+main a:not(.send a){white-space:nowrap;display:inline-block;padding:4px 0;color:#a3123f;font-weight:700;text-underline-offset:3px}
+h2{font:800 clamp(26px,5vw,36px)/1.15 "Montserrat Alternates",Nunito,sans-serif;color:#a3123f;margin:16px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:14px 0 10px}
+#yes{background:var(--orange);box-shadow:0 5px 0 #c55f06}
+#yes2{background:var(--red);color:#fff;box-shadow:0 5px 0 #850b2f}
+label{display:block;font-weight:800;margin:8px 0 6px}
+input{font:700 18px/1.2 Nunito,system-ui,sans-serif;width:100%;max-width:340px;min-height:52px;padding:12px 20px;border-radius:99px;border:2px solid #c4164a;background:#fff;color:var(--ink);text-align:center}
+input::placeholder{color:#8a5a69;font-weight:500}
+button:disabled{opacity:.6;cursor:default}
+#back{background:none;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+#guests{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:10px 0 0;padding:0}
+#guests li{background:#a3123f;color:#fff;font-weight:700;padding:7px 15px;border-radius:99px;overflow-wrap:anywhere}
+#guests li.sure{background:#1a6b51}
+h3{font:800 22px/1.2 "Montserrat Alternates",Nunito,sans-serif;margin:20px 0 0}
+[hidden]{display:none!important}
+@media(max-width:640px){#top{height:44px}h1{margin-top:2px}header p{margin:6px auto 9px;font-size:17px}#scene{height:60vw}h2{margin-top:10px}.balls{margin-bottom:8px}.balls b{width:min(100%,100px);margin-top:22px;font-size:25px}.balls span{font-size:14px}#ask .row{flex-wrap:nowrap;gap:10px;margin-top:10px}#ask button{padding-inline:15px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header>
+  <svg id="top" viewBox="0 0 1200 58" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <h1>Біздің группаның новогодний кеші</h1>
+  <p>4-курспыз, скоро выпуск қой. Бәріміз бірге жиналып қалайық!</p>
+  <button id="tree" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#c4164a" d="M9 4 21 2V16A4 3.4 0 1 1 18 13V7L12 8V19A4 3.4 0 1 1 9 16Z"/></svg><span id="ml">Музыканы қосу</span></button>
+  <svg id="scene" class="lit" viewBox="0 0 2400 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Қысқы Астана: Бәйтерек, шырша, «Oscar» антикафесі және түлектің қалпағын киген аққала">
+    <defs>
+      <radialGradient id="g"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffb08a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe49a"/><stop offset="1" stop-color="#f09a2c"/></linearGradient>
+      <linearGradient id="fir" x1="0" x2="1"><stop offset="0" stop-color="#2c8a63"/><stop offset="1" stop-color="#0f5140"/></linearGradient>
+      <g id="pine"><path d="M0-190C16-140 34-116 56-100 44-96 34-96 28-97 42-62 62-40 88-26 68-20 54-20 44-22 58 0 78 14 104 22 40 40-40 40-104 22-78 14-58 0-44-22-54-20-68-20-88-26-62-40-42-62-28-97-34-96-44-96-56-100-34-116-16-140 0-190Z" fill="#8f2146"/><path d="M0-190C16-140 34-116 56-100 30-104 10-116 0-140-10-116-30-104-56-100-34-116-16-140 0-190Z" fill="#ffe3e0"/></g>
+    <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#8a2447"/><stop offset="1" stop-color="#5a1233"/></linearGradient>
+      <radialGradient id="warm"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#ffb347"/></radialGradient>
+      <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc56b" stop-opacity=".85"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></linearGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b52c58"/><stop offset="1" stop-color="#f08a92"/></linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffc4c8"/></linearGradient>
+    </defs>
+    <circle cx="1230" cy="190" r="150" fill="#fff" opacity=".09"/><circle cx="1230" cy="190" r="104" fill="#ffd3c4" opacity=".5"/><circle cx="1230" cy="190" r="92" fill="#ffeadb"/><g fill="#ffd3c4"><circle cx="1262" cy="150" r="13"/><circle cx="1206" cy="140" r="8"/><circle cx="1290" cy="186" r="7"/></g>
+    <!-- дальний город -->
+    <path fill="url(#far)" d="M0 500V300H90V250H170V320H240V210H262L275 170 288 210H310V330H380V270H470V340H520V230H600V310H660V260H740V350H800V290H870V370H1500V300H1560V240H1640V330H1700C1760 310 1800 250 1826 130 1850 260 1900 312 1980 330H2020V220H2090V290H2150V190H2220V310H2290V250H2400V500Z"/>
+    <path fill="none" stroke="#e98a9b" stroke-width="3" d="M1826 130C1810 230 1780 290 1740 326M1826 130V330M1826 130C1840 240 1870 300 1920 326"/>
+    <g id="wins" fill="#ffc98f"></g>
+    <!-- Байтерек -->
+    <path fill="#fff0ea" d="M913 440C921 370 922 300 919 232L892 160 900 158 925 214 929 150H937L941 214 966 158 974 160 947 232C944 300 945 370 953 440Z"/>
+    <path fill="none" stroke="#e8a3ab" stroke-width="3" d="M921 262 945 292 921 322 945 352 921 382M945 262 921 292 945 322 921 352 945 382"/>
+    <circle cx="933" cy="138" r="31" fill="url(#ball)"/><path d="M906 126Q933 142 961 126M903 144Q933 160 963 144" fill="none" stroke="#c96d1c" stroke-width="2"/>
+    <!-- лес -->
+    <use href="#pine" x="120" y="410"/><use href="#pine" x="330" y="430"/><use href="#pine" x="560" y="400"/><use href="#pine" x="745" y="425"/><use href="#pine" x="1650" y="410"/><use href="#pine" x="1880" y="430"/><use href="#pine" x="2090" y="405"/><use href="#pine" x="2300" y="425"/>
+    <path fill="url(#hill)" d="M0 420C300 370 600 440 900 410S1500 390 1750 420 2200 380 2400 415V500H0Z"/>
+    <!-- кафе -->
+    <path fill="#6b1a38" d="M1440 150H1474V215H1440Z"/><path fill="#fff" d="M1434 152Q1457 134 1480 152V160H1434Z"/>
+    <g fill="#fff" opacity=".45"><circle cx="1462" cy="122" r="10"/><circle cx="1474" cy="98" r="14"/><circle cx="1494" cy="70" r="18"/></g>
+    <path fill="url(#wall)" d="M1190 230H1512V450H1190Z"/><path stroke="#451024" stroke-width="1.5" opacity=".45" d="M1190 270H1478M1190 304H1478M1190 338H1478M1190 372H1478M1190 406H1478M1190 436H1478"/><path fill="#451024" d="M1478 230H1512V450H1478Z"/>
+    <path fill="#fff" d="M1168 236C1170 210 1190 196 1215 200 1260 178 1300 194 1345 186S1450 182 1490 198C1520 196 1536 214 1534 236 1522 250 1508 238 1494 244S1450 250 1430 242 1370 252 1340 243 1270 250 1240 242 1180 252 1168 236Z"/>
+    <path fill="#e9f3ff" d="M1200 246h9l-4 24zM1218 246h7l-3 15zM1398 248h8l-4 22zM1444 250h9l-4 26zM1466 250h7l-3 14z"/><path fill="#ffd7d6" d="M1168 236C1180 252 1220 240 1240 242S1310 252 1340 243 1410 234 1430 242 1480 250 1494 244 1522 250 1534 236C1536 256 1510 256 1494 254S1450 262 1430 252 1370 262 1340 253 1270 260 1240 252 1172 260 1168 236Z"/>
+    <text x="1334" y="292" text-anchor="middle" font-family="Montserrat Alternates,sans-serif" font-weight="800" font-size="38" fill="#fff">Oscar</text>
+    <rect x="1212" y="308" width="168" height="112" rx="5" fill="#ffeee6"/><rect fill="url(#warm)" x="1220" y="316" width="152" height="96"/>
+    <path d="M1220 322Q1246 344 1272 322T1324 322 1372 322" fill="none" stroke="#1d6a53" stroke-width="4"/><g fill="#c4164a"><circle cx="1246" cy="334" r="4"/><circle cx="1350" cy="332" r="4"/></g>
+    
+    <g fill="#8a2a3c"><circle cx="1248" cy="366" r="12"/><path d="M1228 412C1228 370 1268 370 1268 412Z"/></g>
+    <g fill="#1d6a53"><circle cx="1296" cy="364" r="12"/><path d="M1276 412C1276 368 1316 368 1316 412Z"/></g>
+    <g fill="#5b1530"><circle cx="1344" cy="367" r="12"/><path d="M1324 412C1324 371 1364 371 1364 412Z"/></g>
+    <g fill="#3b0a1c"><circle cx="1248" cy="366" r="12" fill="#f2b48c"/><path fill="#c4164a" d="M1236 362Q1242 341 1261 347 1256 352 1260 362Z"/><rect x="1234" y="359" width="28" height="6" rx="3" fill="#fff"/><circle cx="1262" cy="348" r="4" fill="#fff"/><path d="M1243 370Q1248 375 1253 370" fill="none" stroke="#3b0a1c" stroke-width="1.8" stroke-linecap="round"/><circle cx="1244" cy="367" r="1.5"/><circle cx="1252" cy="367" r="1.5"/><circle cx="1296" cy="364" r="12" fill="#e9a47c"/><path fill="#1d6a53" d="M1284 360Q1290 339 1309 345 1304 350 1308 360Z"/><rect x="1282" y="357" width="28" height="6" rx="3" fill="#fff"/><circle cx="1310" cy="346" r="4" fill="#fff"/><path d="M1291 368Q1296 373 1301 368" fill="none" stroke="#3b0a1c" stroke-width="1.8" stroke-linecap="round"/><circle cx="1292" cy="365" r="1.5"/><circle cx="1300" cy="365" r="1.5"/><circle cx="1344" cy="367" r="12" fill="#f5bd97"/><path fill="#c4164a" d="M1332 363Q1338 342 1357 348 1352 353 1356 363Z"/><rect x="1330" y="360" width="28" height="6" rx="3" fill="#fff"/><circle cx="1358" cy="349" r="4" fill="#fff"/><path d="M1339 371Q1344 376 1349 371" fill="none" stroke="#3b0a1c" stroke-width="1.8" stroke-linecap="round"/><circle cx="1340" cy="368" r="1.5"/><circle cx="1348" cy="368" r="1.5"/></g>
+    <path fill="#7a3520" d="M1220 398H1372V412H1220Z"/>
+    <g stroke="#fff" stroke-width="1.5"><rect x="1262" y="386" width="9" height="13" fill="#e6261f" transform="rotate(-14 1266 392)"/><rect x="1273" y="384" width="9" height="13" fill="#0a7cd8"/><rect x="1284" y="386" width="9" height="13" fill="#ffc21a" transform="rotate(14 1288 392)"/></g>
+    <circle cx="1332" cy="393" r="6" fill="#ff8a1f"/><circle cx="1344" cy="393" r="6" fill="#ff8a1f"/><circle cx="1338" cy="384" r="6" fill="#ff9d3f"/>
+    <path fill="#fff" d="M1206 418Q1296 406 1386 418V427H1206Z"/>
+    <rect x="1400" y="316" width="66" height="134" rx="4" fill="#a3123f"/><rect fill="url(#warm)" x="1411" y="328" width="44" height="50" rx="3"/><circle cx="1457" cy="394" r="4" fill="#ffd27a"/>
+    <circle cx="1433" cy="396" r="12" fill="none" stroke="#2c8a63" stroke-width="7"/><circle cx="1433" cy="408" r="4" fill="#ff8a1f"/>
+    <!-- ёлка -->
+    <ellipse class="glow" cx="1090" cy="270" rx="230" ry="240" fill="url(#g)"/>
+    <ellipse cx="1096" cy="452" rx="112" ry="13" fill="#e9a9b0"/>
+    <path fill="#6b2a1c" d="M1076 415H1104V452H1076Z"/>
+    <g fill="url(#fir)">
+      <path d="M1090 225C1120 320 1160 372 1212 404 1190 420 1170 414 1156 420 1140 432 1122 422 1106 430 1092 436 1078 424 1062 428 1044 434 1030 418 1012 420 996 418 984 416 968 404 1020 372 1060 320 1090 225Z"/>
+      <path d="M1090 160C1116 250 1146 296 1190 328 1172 340 1156 336 1142 342 1126 350 1110 340 1092 348 1074 342 1056 350 1040 342 1024 338 1008 340 990 328 1034 296 1064 250 1090 160Z"/>
+      <path d="M1090 82C1106 160 1132 210 1166 242 1150 254 1134 250 1122 256 1108 262 1100 254 1090 260 1080 254 1070 262 1058 256 1044 250 1030 254 1014 242 1048 210 1074 160 1090 82Z"/>
+    </g>
+    <g fill="#fff"><path d="M1090 82C1098 122 1108 150 1122 176 1108 170 1102 178 1092 170 1080 178 1072 168 1058 176 1072 150 1082 122 1090 82Z"/><path d="M1014 242C1030 228 1042 214 1050 200 1054 222 1040 244 1014 242ZM990 328C1012 312 1028 296 1036 282 1040 306 1022 332 990 328ZM968 404C994 388 1014 368 1024 352 1028 378 1006 410 968 404Z"/></g>
+    <g fill="none" stroke="#ffd9a8" stroke-width="2" opacity=".6"><path d="M1040 218Q1096 250 1140 210M1020 302Q1096 346 1164 294M1000 384Q1096 430 1186 372"/></g>
+    <g id="balls"></g><g id="bulbs"></g>
+    <path fill="#ff8a1f" d="M1090 46 1098 70 1123 70 1103 85 1110 109 1090 95 1070 109 1077 85 1057 70 1082 70Z"/><path fill="#ffc21a" d="M1090 46 1098 70 1123 70 1090 82Z"/>
+    <!-- передний снег -->
+    <path fill="#fff" d="M0 452C250 425 500 470 780 448S1100 446 1260 448 1600 430 1850 456 2200 436 2400 450V501H0Z"/>
+    <path fill="url(#spill)" d="M1212 449H1380L1420 500H1172Z"/><path fill="url(#spill)" d="M1402 449H1464L1496 500H1400Z"/>
+    <g><path fill="#ff8a1f" d="M1018 428H1064V466H1018Z"/><path fill="#d96a08" d="M1052 428H1064V466H1052Z"/><path fill="#fff" d="M1036 428H1044V466H1036Z"/><path d="M1040 428C1022 408 1016 424 1040 428 1064 424 1058 408 1040 428" fill="none" stroke="#fff" stroke-width="4"/>
+    <path fill="#c4164a" d="M1112 418H1168V468H1112Z"/><path fill="#940c34" d="M1154 418H1168V468H1154Z"/><path fill="#ffc21a" d="M1134 418H1143V468H1134ZM1112 436H1168V444H1112Z"/><path d="M1138 418C1116 394 1108 414 1138 418 1168 414 1160 394 1138 418" fill="none" stroke="#ffc21a" stroke-width="5"/>
+    <path fill="#1d8a6a" d="M1072 442H1106V470H1072Z"/><path fill="#fff" d="M1085 442H1092V470H1085Z"/></g>
+    <!-- снеговик-выпускник -->
+    <ellipse cx="925" cy="472" rx="58" ry="8" fill="#f3c6c8"/>
+    <circle cx="920" cy="432" r="43" fill="#f3c6c8"/><circle cx="920" cy="432" r="41" fill="#fff"/><path fill="#f7d3d3" d="M949 403A41 41 0 0 1 893 463 48 48 0 0 0 949 403Z"/>
+    <circle cx="920" cy="371" r="29" fill="#fff"/><path fill="#f7d3d3" d="M941 351A29 29 0 0 1 901 393 34 34 0 0 0 941 351Z"/>
+    <path fill="none" stroke="#7a3520" stroke-width="5" stroke-linecap="round" d="M883 418 860 396M957 418 984 390M976 398 990 402"/>
+    <path fill="#1d6a53" d="M893 388Q920 404 947 388L949 401Q920 416 891 401Z"/><path fill="#155240" d="M934 402 948 398 956 434 940 438Z"/>
+    <g fill="#3b0a1c"><circle cx="911" cy="367" r="3.5"/><circle cx="930" cy="367" r="3.5"/><circle cx="920" cy="426" r="4"/><circle cx="920" cy="444" r="4"/></g>
+    <path fill="#ff8a1f" d="M919 371 946 377 919 380Z"/><path d="M909 383Q919 391 929 384" fill="none" stroke="#3b0a1c" stroke-width="2.5" stroke-linecap="round"/>
+    <path fill="#3b0a1c" d="M898 335H942V352Q920 361 898 352Z"/><path fill="#571a30" d="M920 314 968 331 920 348 872 331Z"/><path d="M920 331 958 336V358" fill="none" stroke="#ffc21a" stroke-width="3"/><path fill="#ffc21a" d="M954 356H962L964 371H952Z"/>
+  </svg>
+</header>
+<main>
+  <ul class="balls">
+    <li><b style="--a:#ff5c7f;--b:#a30d3a">24</b><span>декабря, бейсенбі</span></li>
+    <li><b style="--a:#e06c0a;--b:#a84300">20:00</b><span>кешкі сағат 8&#8209;де</span></li>
+    <li><b style="--a:#2fa580;--b:#0c4f3e">Oscar</b><span>антикафе, Астана<br><a target="_blank" rel="noopener" href="https://2gis.kz/astana/geo/70000001094766003">2ГИС-тен ашу</a></span></li>
+  </ul>
+  <p>Бірге қызықты уақыт өткіземіз: ойындар, тамақ, әңгіме!</p>
+  <section>
+    <div id="ask">
+      <h2>Сен келесің бе?</h2>
+      <label for="name">Атыңды жаз</label>
+      <input id="name" maxlength="40" autocomplete="given-name" placeholder="Атың">
+      <div class="row"><button id="yes" type="button">Барамын</button><button id="yes2" type="button">По-любому барамын</button></div>
+      <p id="note" role="status">«Бармаймын» деген кнопка жоқ, іздеме де!</p>
+    </div>
+    <div id="done" hidden>
+      <h2 id="res" tabindex="-1">Ура, сені күтеміз!</h2>
+      <p>Жауабың сақталды, енді ештеңе жіберудің керегі жоқ.</p>
+      <button id="back" type="button">Тағы біреуді жазу</button>
+    </div>
+    <div id="who" hidden><h3 id="count"></h3><ul id="guests"></ul></div>
+  </section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cols=['#ffe07a','#ff6f7d','#8fe3ff','#ffb04a'];
+
+// огоньки, шары и окна
+const q=(a,c,b,t)=>(1-t)*(1-t)*a+2*t*(1-t)*c+t*t*b;
+let s='',n=0;
+for(const [x0,y0,cx,cy,x1,y1,k] of [[1040,218,1096,250,1140,210,6],[1020,302,1096,346,1164,294,8],[1000,384,1096,430,1186,372,10]])
+  for(let i=0;i<k;i++,n++){const t=(i+.5)/k;s+=`<circle class="bulb" stroke="#fff" stroke-opacity=".5" stroke-width="2" data-g="${n%4}" cx="${q(x0,cx,x1,t)}" cy="${q(y0,cy,y1,t)}" r="6" fill="${cols[n%4]}"/>`}
+$('bulbs').innerHTML=s;
+$('balls').innerHTML=[[1076,206,'#d81b4c'],[1112,268,'#ff8a1f'],[1058,284,'#fff0ea'],[1134,316,'#d81b4c'],[1080,362,'#ff8a1f'],[1038,372,'#d81b4c'],[1138,376,'#fff0ea']]
+  .map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="11" fill="${c}"/><circle cx="${x-4}" cy="${y-4}" r="3" fill="#fff" opacity=".7"/>`).join('');
+$('wins').innerHTML=[[110,275],[135,300],[395,295],[430,320],[540,255],[565,285],[680,285],[710,310],[820,315],[1580,265],[1610,295],[2040,245],[2060,275],[2170,215],[2190,250],[2310,275],[2350,300]]
+  .map(([x,y])=>`<rect x="${x}" y="${y}" width="11" height="14"/>`).join('');
+
+// еловая гирлянда сверху
+let f='';
+for(let x=-10;x<1215;x+=9){const y=12+Math.sin(x/62)*9;for(let j=0;j<3;j++){const a=(j-1)*.55+Math.sin(x)*.3,l=20+(x*7+j*5)%11;f+=`<path d="M${x} ${y-14}L${(x+Math.sin(a)*l).toFixed(1)} ${(y-8+Math.cos(a)*l).toFixed(1)}" stroke="${['#0f5140','#2c8a63','#176b52'][(x+10)/9%3|0]}"/>`}}
+for(let x=20,i=0;x<1200;x+=44,i++)f+=`<circle class="bulb" data-g="${i%4}" cx="${x}" cy="${26+Math.sin(x/62)*9}" r="5.5" fill="${cols[i%4]}" stroke="none"/>`;
+$('top').innerHTML=`<g stroke-width="4" stroke-linecap="round">${f}</g>`;
+
+// снег и конфетти
+const cv=$('snow'),c=cv.getContext('2d');let W,H,bits=[];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',size);
+const fl=Array.from({length:Math.min(110,40+W/14|0)},()=>({x:Math.random(),y:Math.random()*H*.5,r:1+Math.random()*2.6,p:Math.random()*6}));
+let last=0,boom=0,sp=[],on=false;const floorY=420;
+const draw=t=>{
+  const dt=Math.min(.05,(t-last)/1000);last=t;const floor=Math.max(10,document.querySelector('header').getBoundingClientRect().bottom-14);c.clearRect(0,0,W,H);c.fillStyle='#fff';
+  for(const f of fl){f.y+=(16+f.r*15)*dt;if(f.y>floor)f.y=-5;c.globalAlpha=.55+f.r*.12;c.beginPath();c.arc(f.x*W+Math.sin(t/1400+f.p)*12,f.y,f.r,0,7);c.fill()}
+  if(on&&t>boom){boom=t+1500+Math.random()*1500;const x=W*(.08+Math.random()*.84),y=-scrollY+40+Math.random()*floorY*.45,k=cols[Math.random()*4|0];for(let i=0;i<34;i++){const a=i/34*6.283,v=55+(i%2)*45;sp.push({x,y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1.3,k})}}
+  sp=sp.filter(b=>(b.l-=dt)>0);
+  for(const b of sp){b.v+=30*dt;b.x+=b.u*dt;b.y+=b.v*dt;c.globalAlpha=Math.min(1,b.l);c.strokeStyle=b.k;c.lineWidth=2.4;c.lineCap='round';c.beginPath();c.moveTo(b.x,b.y);c.lineTo(b.x-b.u*.1,b.y-b.v*.1);c.stroke()}
+  c.globalAlpha=1;bits=bits.filter(b=>b.y<H+20);
+  for(const b of bits){b.v+=420*dt;b.x+=b.u*dt;b.y+=b.v*dt;b.a+=b.w*dt;c.save();c.translate(b.x,b.y);c.rotate(b.a);c.fillStyle=b.c;c.fillRect(-5,-3,10,6);c.restore()}
+  if(!calm)requestAnimationFrame(draw);
+};
+requestAnimationFrame(draw);
+const party=()=>{if(calm)return;for(let i=0;i<110;i++)bits.push({x:W/2+(Math.random()-.5)*W*.5,y:H*.75,u:(Math.random()-.5)*420,v:-300-Math.random()*480,a:0,w:(Math.random()-.5)*14,c:['#ff8a1f','#d81b4c','#2c8a63','#ffc21a'][i%4]})};
+
+// Jingle Bells (народное достояние), музыкальная шкатулка на Web Audio
+const N={G4:67,A4:69,B4:71,C:72,D:74,E:76,F:77,G:79,A:81};
+const half='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 ';
+const tune=(half+'E1 D1 D1 E1 D2 G2 '+half+'G1 G1 F1 D1 C4 '+
+ 'G4:1 E1 D1 C1 G4:4 G4:1 E1 D1 C1 A4:4 A4:1 F1 E1 D1 B4:4 G1 G1 F1 D1 E4 '+
+ 'G4:1 E1 D1 C1 G4:4 G4:1 E1 D1 C1 A4:4 A4:1 F1 E1 D1 G1 G1 G1 G1 A1 G1 F1 D1 C4')
+ .split(' ').map(x=>{const m=/^([GAB]4(?=:)|[A-G]):?([\d.]+)$/.exec(x);return[N[m[1]],+m[2]]});
+const chords='CCCCFCDGCCCCFCGCCCCFFGGCCCCFFGGC',root={C:[48,64,67],F:[53,65,69],G:[43,62,67],D:[50,66,69]};
+const mel={};let at=0;for(const [p,d] of tune){mel[at]=p;at+=d}
+const LEN=at;
+let ac,out,noise,timer,beat=0,next=0;
+const tone=(m,t,v,d)=>{const f=440*2**((m-69)/12);for(const [k,g] of [[1,1],[3,.18],[5.4,.06]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f*k;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+d/k**.5);o.connect(a).connect(out);o.start(t);o.stop(t+d+.05)}};
+const jing=(t,v)=>{const b=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();b.buffer=noise;f.type='highpass';f.frequency.value=7500;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.0001,t+.09);b.connect(f).connect(a).connect(out);b.start(t);b.stop(t+.1)};
+const bulbs=[...document.querySelectorAll('.bulb')];
+const flash=k=>{if(!calm)for(const b of bulbs)b.classList.toggle('off',b.dataset.g%2===k%2)};
+const step=()=>{
+  while(next<ac.currentTime+.25){
+    const t=next,ch=root[chords[beat/4|0]];
+    if(mel[beat]!==undefined)tone(mel[beat],t,.22,1.3);
+    if(beat%4===0)tone(ch[0],t,.16,1.4);
+    if(beat%4===2)tone(ch[0]+7,t,.1,1);
+    if(beat%2===1){tone(ch[1],t,.055,.7);tone(ch[2],t,.055,.7)}
+    jing(t,beat%1?.03:.07);
+    if(beat%1===0){const k=beat;setTimeout(()=>on&&flash(k),Math.max(0,(t-ac.currentTime)*1000))}
+    beat=(beat+.5)%LEN;next+=.5*60/168;
+  }
+};
+const label=()=>$('ml').textContent=on?'Музыканы өшіру':'Музыканы қосу';
+let off=false; // гость сам выключил музыку
+const play=async()=>{
+  try{
+    if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.7;out.connect(ac.destination);
+      noise=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+    await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,500))]);
+    if(on||off||ac.state!=='running')return;
+    out.gain.setTargetAtTime(.7,ac.currentTime,.05);next=ac.currentTime+.1;clearInterval(timer);timer=setInterval(step,80);on=true;label();
+  }catch(e){}
+};
+const stop=()=>{on=false;off=true;clearInterval(timer);out.gain.setTargetAtTime(0,ac.currentTime,.06);bulbs.forEach(b=>b.classList.remove('off'));label()};
+$('tree').onclick=()=>{if(on)stop();else{off=false;play()}};
+// сразу при открытии; если браузер не разрешил, с первого касания страницы
+play();
+for(const e of ['pointerup','touchend','click','keydown'])addEventListener(e,x=>{if(!on&&!off&&!x.target.closest?.('#tree'))play()});
+document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden){clearInterval(timer);ac.suspend()}else{ac.resume();next=ac.currentTime+.1;timer=setInterval(step,80)}});
+
+// ответ: страница на GitHub, список хранит Google Apps Script
+const API='https://script.google.com/macros/s/AKfycbzlTkc2mervRS3yOMualm2QPxEP7ejjbn9-9bsHjZk1a_3XEySCJkDwJrk8s2PgPd5Jww/exec';
+const call=async body=>{
+  const res=await fetch(body?API:API+'?api=1',{method:body?'POST':'GET',body:body&&JSON.stringify(body),credentials:'omit'});
+  const data=await res.json();
+  if(!Array.isArray(data))throw new Error('save failed');
+  return data;
+};
+const show=list=>{
+  $('who').hidden=!list.length;$('count').textContent='Келетіндер: '+list.length;
+  $('guests').replaceChildren(...list.map(g=>{const li=document.createElement('li');li.textContent=g.name;if(g.sure)li.className='sure';return li}));
+};
+call().then(show).catch(()=>{});
+const answer=async sure=>{
+  const name=$('name').value.trim();
+  if(!name){$('note').textContent='Алдымен атыңды жазшы, кім екеніңді білейік!';$('name').focus();return}
+  $('yes').disabled=$('yes2').disabled=true;$('note').textContent='Сақталып жатыр...';
+  try{
+    show(await call({name,sure}));
+    $('ask').hidden=true;$('done').hidden=false;$('res').focus({preventScroll:true});
+    $('who').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});party();
+    $('name').value='';$('note').textContent='«Бармаймын» деген кнопка жоқ, іздеме де!';
+  }catch(e){$('note').textContent='Сақталмай қалды. Интернетті тексеріп, қайта басып көрші.'}
+  $('yes').disabled=$('yes2').disabled=false;
+};
+$('yes').onclick=()=>answer(false);
+$('yes2').onclick=()=>answer(true);
+$('back').onclick=()=>{$('done').hidden=true;$('ask').hidden=false;$('name').focus()};
+}
+</script>
+</body>
+</html>
